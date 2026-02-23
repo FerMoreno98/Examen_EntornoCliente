@@ -1,0 +1,39 @@
+@if(producto(); as producto){
+<section class="detalle-wrapper">
+	<article class="detalle-card">
+		<div class="detalle-imagen">
+			<img [src]="producto.img_url" [alt]="producto.name" />
+		</div>
+
+		<div class="detalle-contenido">
+			<h2 class="detalle-titulo">{{ producto.name }}</h2>
+
+			<div class="detalle-grid">
+				<p><span>Nombre:</span> {{ producto.name }}</p>
+				<p><span>Categoría:</span> {{ producto.category }}</p>
+				<p>
+					<span>Disponibilidad:</span>
+					<strong [class.available]="producto.available" [class.unavailable]="!producto.available">
+						{{ producto.available ? 'Disponible' : 'No disponible' }}
+					</strong>
+				</p>
+			</div>
+
+			<div class="detalle-descripcion">
+				<h3>Descripción</h3>
+				<p>{{ producto.description }}</p>
+			</div>
+
+			<a class="btn-volver" [routerLink]="['/']">← Volver al listado</a>
+		</div>
+	</article>
+</section>
+}@else{
+<section class="detalle-wrapper">
+	<div class="producto-no-encontrado">
+		<h2>Producto no encontrado</h2>
+		<p>El producto que buscas no existe o ya no está disponible.</p>
+		<a class="btn-volver" [routerLink]="['/']">← Volver al listado</a>
+	</div>
+</section>
+}

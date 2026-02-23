@@ -1,0 +1,14 @@
+<section class="cards-grid">
+    @for( producto of productos();track producto.id){
+	<a class="product-card" [routerLink]="['/detalle', producto.id]">
+		<img class="product-image" [src]="producto.img_url" [alt]="producto.name" />
+
+		<div class="product-info">
+			<h3 class="product-name">{{ producto.name }}</h3>
+			<p class="product-availability" [class.available]="producto.available" [class.unavailable]="!producto.available">
+				{{ producto.available ? 'Disponible' : 'No disponible' }}
+			</p>
+		</div>
+	</a>
+}
+</section>
